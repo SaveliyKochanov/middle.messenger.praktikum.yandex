@@ -1,6 +1,19 @@
 .message-form {
+  position: relative;
   display: flex;
   gap: .5rem;
+
+  &__error {
+    position: absolute;
+    inset: auto 0 100% auto;
+    margin-block-end: .25rem;
+    font-size: .6875rem;
+    color: var(--color-error);
+
+    &:empty {
+      display: none;
+    }
+  }
 
   &__send {
     flex-shrink: 0;

@@ -33,3 +33,7 @@ export interface ChatUsersData {
 export interface ChatUserDTO extends UserDTO {
   role: string;
 }
+
+export interface ChatTokenResponse {
+  token: string;
+}

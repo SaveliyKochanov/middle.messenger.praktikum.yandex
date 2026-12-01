@@ -27,7 +27,6 @@ export abstract class Block<Props extends object> {
   protected children: Block<object>[] = [];
   static componentName: string
 
-
   private compile() {
     const html = Handlebars.compile(this.template)(this.props);
 
@@ -38,8 +37,6 @@ export abstract class Block<Props extends object> {
     if (this.props.__children) {
       this.children = this.props.__children.map((child) => child.component);
 
-      // вложенные компоненты регистрируются раньше родителя,
-      // поэтому родитель должен оказаться во фрагменте первым
       [...this.props.__children].reverse().forEach((child) => {
         child.embed(fragment);
       });

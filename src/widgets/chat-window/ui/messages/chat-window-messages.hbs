@@ -1,4 +1,7 @@
 <div class="chat-window-messages">
+  {{#if connectionError}}
+  <p class="chat-window-messages__error" role="alert">{{connectionError}}</p>
+  {{/if}}
   {{#each groups}}
   <section class="chat-window-messages__group">
     <time class="chat-window-messages__date">{{date}}</time>
