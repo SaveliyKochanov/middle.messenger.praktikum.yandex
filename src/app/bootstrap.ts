@@ -50,7 +50,6 @@ import { ChatWindow, ChatWindowHeader, ChatWindowMessages } from "@/widgets/chat
 
 Handlebars.registerHelper("route", (name: keyof typeof ROUTES) => ROUTES[name]);
 
-// shared ui
 Handlebars.registerPartial("Avatar", Avatar);
 Handlebars.registerPartial("Badge", Badge);
 Handlebars.registerPartial("SearchField", SearchField);
@@ -63,17 +62,13 @@ Handlebars.registerPartial("IconPlus", IconPlus);
 Handlebars.registerPartial("IconCross", IconCross);
 Handlebars.registerPartial("ErrorScreen", ErrorScreen);
 
-// entities
 Handlebars.registerPartial("ChatItem", ChatItem);
 Handlebars.registerPartial("UserInfo", UserInfo);
 
-// widgets
 Handlebars.registerPartial("ChatSidebar", ChatSidebar);
 Handlebars.registerPartial("ChatWindow", ChatWindow);
 Handlebars.registerPartial("ChatWindowHeader", ChatWindowHeader);
-Handlebars.registerPartial("ChatWindowMessages", ChatWindowMessages);
 
-// features
 Handlebars.registerPartial("SearchChat", SearchChat);
 Handlebars.registerPartial("CreateChatButton", CreateChatButton);
 Handlebars.registerPartial("CreateChatModal", CreateChatModal);
@@ -83,7 +78,6 @@ Handlebars.registerPartial("AddUserModal", AddUserModal);
 Handlebars.registerPartial("RemoveUserButton", RemoveUserButton);
 Handlebars.registerPartial("RemoveUserModal", RemoveUserModal);
 
-// block components
 registerComponent(Input);
 registerComponent(Button);
 registerComponent(Modal);
@@ -98,6 +92,7 @@ registerComponent(ChangeAvatarForm);
 registerComponent(AddUserForm);
 registerComponent(RemoveUserForm);
 registerComponent(CreateChatForm);
+registerComponent(ChatWindowMessages);
 
 router
   .use(ROUTES.LOGIN, LoginPage, { access: "guest" })

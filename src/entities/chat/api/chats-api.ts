@@ -1,5 +1,12 @@
 import { BaseAPI } from "@/shared/api";
-import type { ChatDTO, ChatsQuery, ChatUserDTO, ChatUsersData, CreateChatResponse } from "./types";
+import type {
+  ChatDTO,
+  ChatsQuery,
+  ChatTokenResponse,
+  ChatUserDTO,
+  ChatUsersData,
+  CreateChatResponse,
+} from "./types";
 
 class ChatsAPI extends BaseAPI {
   constructor() {
@@ -28,6 +35,10 @@ class ChatsAPI extends BaseAPI {
 
   public getUsers(chatId: number) {
     return this.http.get<ChatUserDTO[]>(`/${chatId}/users`);
+  }
+
+  public getToken(chatId: number) {
+    return this.http.post<ChatTokenResponse>(`/token/${chatId}`);
   }
 }
 

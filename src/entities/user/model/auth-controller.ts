@@ -1,5 +1,5 @@
 import { BadRequestError, handleApiError, redirectOnFatalError, UnauthorizedError } from "@/shared/api";
-import { ROUTES } from "@/shared/config";
+import { ROUTES, STORAGE_KEYS } from "@/shared/config";
 import { router, store, ValidationError } from "@/shared/lib";
 import { getField, type FormValues } from "@/shared/ui";
 import { authAPI } from "../api";
@@ -80,6 +80,8 @@ class AuthController {
     store.set("user", null);
     store.set("chats", []);
     store.set("activeChatId", null);
+    store.set("messages", null);
+    localStorage.removeItem(STORAGE_KEYS.ACTIVE_CHAT_ID);
 
     router.go(ROUTES.LOGIN);
   }

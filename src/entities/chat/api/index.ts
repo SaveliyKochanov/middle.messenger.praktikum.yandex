@@ -6,4 +6,5 @@ export type {
   CreateChatResponse,
   ChatUsersData,
   ChatUserDTO,
+  ChatTokenResponse,
 } from "./types";

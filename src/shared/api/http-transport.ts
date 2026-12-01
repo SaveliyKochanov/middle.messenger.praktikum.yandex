@@ -30,26 +30,11 @@ export function queryStringify(data: Record<string, unknown>): string {
     throw new Error("Data must be a non-null object");
   }
 
-  const keys = Object.keys(data);
+  const params = Object.entries(data)
+    .filter(([, value]) => value !== undefined && value !== null)
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`);
 
-  if (keys.length === 0) {
-    return "";
-  }
-
-  return keys.reduce((result, key, index) => {
-    const value = data[key];
-
-    if (value === undefined || value === null) {
-      return result;
-    }
-
-    const encodedKey = encodeURIComponent(key);
-    const encodedValue = encodeURIComponent(String(value));
-
-    const separator = index < keys.length - 1 ? "&" : "";
-
-    return `${result}${encodedKey}=${encodedValue}${separator}`;
-  }, "?");
+  return params.length > 0 ? `?${params.join("&")}` : "";
 }
 
 function getErrorReason(xhr: XMLHttpRequest): string {

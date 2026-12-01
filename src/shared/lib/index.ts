@@ -1,4 +1,5 @@
 export { openModal } from "./modal";
+export { EventBus } from "./event-bus";
 export { router, Router } from "./router";
 export type { RouteAccess } from "./router";
 export { render } from "./render-dom";

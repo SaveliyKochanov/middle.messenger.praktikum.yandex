@@ -1,3 +1,4 @@
+import { messagesController } from "@/entities/message";
 import { validateField } from "@/shared/lib";
 import { Form } from "@/shared/ui";
 import template from "./message-form.hbs?raw";
@@ -20,8 +21,11 @@ export class MessageForm extends Form {
   protected override onSubmit() {
     const field = this.refs.field;
 
-    if (field instanceof HTMLInputElement) {
-      field.value = "";
+    if (!(field instanceof HTMLInputElement)) {
+      return;
     }
+
+    messagesController.sendMessage(field.value.trim());
+    field.value = "";
   }
 }

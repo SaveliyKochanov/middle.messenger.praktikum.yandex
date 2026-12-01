@@ -1,4 +1,5 @@
 import { chatController, selectActiveChat, selectChats, type Chat } from "@/entities/chat";
+import { messagesController } from "@/entities/message";
 import { Block, connect, openModal } from "@/shared/lib";
 import template from "./messenger-page.hbs?raw";
 
@@ -12,9 +13,28 @@ class MessengerPageBase extends Block<Props> {
     super(props);
 
     void chatController.fetchChats();
+
+    if (props.chat) {
+      void messagesController.connect(props.chat.id);
+    }
   }
 
   protected override template = template;
+
+  protected override componentDidUpdate(oldProps: Props, newProps: Props): boolean {
+    const newChatId = newProps.chat?.id;
+
+    if (newChatId !== undefined && newChatId !== oldProps.chat?.id) {
+      void messagesController.connect(newChatId);
+    }
+
+    return true;
+  }
+
+  public override destroy() {
+    super.destroy();
+    messagesController.disconnect();
+  }
 
   protected override events = {
     click: (event: Event) => this.handleClick(event),

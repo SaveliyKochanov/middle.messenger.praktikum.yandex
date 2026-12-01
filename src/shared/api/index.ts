@@ -10,3 +10,4 @@ export {
   TimeoutError,
 } from "./errors";
 export { handleApiError, redirectOnFatalError } from "./handle-api-error";
+export { WSTransport } from "./ws-transport";
